@@ -21,10 +21,7 @@ Run:
 Requirements:
     pip install -r requirements.txt
 
-Environment:
-    Create a .env file and add:
-    OPENAI_API_KEY=your_api_key_here
-"""
+
 
 from __future__ import annotations
 
@@ -60,16 +57,6 @@ class RagConfig:
     top_k: int = 4
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     chat_model: str = "none"
-
-
-def require_openai_key() -> None:
-    """Fail early if OPENAI_API_KEY is missing."""
-    load_dotenv()
-    if not os.getenv("OPENAI_API_KEY"):
-        raise RuntimeError(
-            "Missing OPENAI_API_KEY. Create a .env file with:\n"
-            "OPENAI_API_KEY=your_api_key_here"
-        )
 
 
 def load_web_page(url: str, bs_kwargs: dict | None = None) -> list[Document]:
@@ -191,7 +178,6 @@ def answer_question(config: RagConfig, question: str) -> tuple[str, list[Documen
     """
     Free RAG test mode:
     - retrieve relevant documents
-    - do not call OpenAI
     - return retrieved context snippets as the answer
     """
     retrieved_docs = retrieve_context(config, question)
